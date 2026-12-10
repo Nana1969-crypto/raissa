@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reels — compositor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bgbrand" class="full">
+    <div class="gridlines"></div>
+    <div class="orb" id="orb1" style="width:520px;height:520px;background:rgba(123,97,255,.38)"></div>
+    <div class="orb" id="orb2" style="width:420px;height:420px;background:rgba(232,207,197,.20)"></div>
+    <div class="orb" id="orb3" style="width:360px;height:360px;background:rgba(155,130,255,.25)"></div>
+  </div>
+  <div id="cam" class="full"><img id="vid"></div>
+  <div id="scrimTop" class="full"></div>
+  <div id="scrimBot" class="full"></div>
+  <div id="vignette" class="full"></div>
+  <div id="layer" class="full"></div>
+  <div id="cap" class="abs"></div>
+  <div id="wipeB" class="abs wipe"></div>
+  <div id="wipeA" class="abs wipe"><div id="wipeNum" class="abs"></div></div>
+  <img id="grain" class="abs" style="left:0;top:0">
+</div>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
