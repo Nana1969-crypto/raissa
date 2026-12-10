@@ -15,3 +15,9 @@ Paleta e tipografia derivadas da logo (`../midia/logos`): violeta/lavanda, Playf
 - `audio/sfx_v2.py` — efeitos amarrados a ações visuais (teclado, notificações, cliques de interface, blips de dados, glitch, impactos).
 - `audio/mix.sh` — ducking da música pela voz, corte de médios na trilha, loudness −14 LUFS.
 - Compositor: texto gigante atrás da pessoa (recorte MODNet), pílulas nas palavras-chave, notificações, "Nova publicação" digitando, tremor de impacto, light leaks e pulso no tempo forte.
+
+## v3 — gancho de abertura (0–2 s)
+- Frame 0 já completo (funciona como "capa animada" no feed): **NÃO** gigante atrás da pessoa (máscara MODNet), **POSTE NADA / antes de ver isso**, etiqueta "4 passos antes do 1º post" e a fala em karaokê para quem assiste sem som.
+- Câmera abre de 1.26× para 1.06× em 0,9 s; tremor curto no 1º frame; clarão estourado do início removido (luz agora passa na troca NÃO → *zero*).
+- SFX: impacto no "NÃO", pops na etiqueta/destaque, traço no sublinhado, whoosh na saída.
+- Saídas: `saida/reels_v3_COM_MUSICA_E_EFEITOS.mp4` e `saida/reels_v3_SEM_MUSICA_para_musica_do_Instagram.mp4`.

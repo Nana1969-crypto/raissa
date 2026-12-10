@@ -94,7 +94,10 @@ def glitch():
 # ===================== cues (tempos do compositor) =====================
 # abertura
 place(sub(1.2, 110, 36), 0.0, .5); place(chime(1760, 1.8), 0.02, .09)
-place(sub(.9, 120, 36), 2.05, .55); place(whoosh(.5, 400, 7000), 1.85, .14); place(chime(1318.5), 2.15, .14)   # "zero" gigante + tremor
+# v3 — gancho "NÃO POSTE NADA antes de ver isso": impacto + pop + traço
+place(thud(), 0.0, .42); place(pop(620, .14), 0.06, .26); place(pop(990), 0.14, .2)
+place(whoosh(.4, 1200, 8000), 0.30, .07); place(tick(2600), 0.32, .10)
+place(sub(.9, 120, 36), 2.05, .55); place(whoosh(.5, 400, 7000), 1.80, .16); place(chime(1318.5), 2.15, .14)   # "zero" gigante + tremor
 place(whoosh(.45, 500, 6000), 2.98, .10)
 # transições de etapa (no tempo forte da música)
 for tc in [9.40, 33.17, 55.83, 79.37]:

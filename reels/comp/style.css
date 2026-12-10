@@ -148,3 +148,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .toast .tt{font:700 26px var(--sans)} .toast .bd{font:500 24px var(--sans);color:#CFC6E6;margin-top:4px}
 .toast .tm{margin-left:auto;font:500 21px var(--sans);color:#9C93B3;align-self:flex-start;margin-top:22px}
 #flare{mix-blend-mode:screen;pointer-events:none}
+
+/* v3: gancho de abertura */
+.giant.sans{font-family:var(--sans);font-style:normal;letter-spacing:-.04em;
+  background:linear-gradient(180deg,#FFFFFF 0%,#E9E1FF 40%,#9B82FF 100%);-webkit-background-clip:text;background-clip:text}
+.hk-pill{display:inline-flex;align-items:center;gap:16px;padding:14px 30px;border-radius:999px;background:rgba(18,12,28,.72);
+  border:1.5px solid rgba(205,189,255,.4);font:700 30px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#E9E1FF;
+  box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.hk-pill .dot{width:16px;height:16px;border-radius:50%;background:var(--rose);box-shadow:0 0 14px var(--rose)}
+.hk-l1{font:900 140px/1 var(--sans);letter-spacing:-.035em;margin-top:26px;color:#fff;text-shadow:0 8px 40px rgba(20,8,40,.55)}
+.hk-l2{position:relative;display:inline-block;margin-top:8px;font:italic 600 92px/1.15 var(--serif);color:#E9E1FF;text-shadow:0 6px 30px rgba(20,8,40,.6)}
+.hk-l2 svg{position:absolute;left:-2%;width:104%;bottom:-18px;height:40px;overflow:visible}
+.hk-l2 path{fill:none;stroke:var(--rose);stroke-width:9;stroke-linecap:round}
+.hk-k{margin:60px auto 0;width:880px;font:600 38px/1.35 var(--sans);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hk-nada{position:relative;display:inline-block;padding:0 22px;margin-left:6px}
+.hk-nada i{position:absolute;left:0;right:0;top:8px;bottom:-4px;border-radius:26px;background:linear-gradient(115deg,#9A84FF,#6A4FF0);
+  transform-origin:0 50%;box-shadow:0 14px 40px rgba(60,30,160,.5)}
+.hk-nada b{position:relative;font-weight:900}
+#layer > .abs:has(.hk-pill)::before{content:'';position:absolute;left:-40px;right:-40px;top:-80px;bottom:-60px;z-index:-1;
+  background:radial-gradient(closest-side,rgba(12,7,20,.55),rgba(12,7,20,0))}

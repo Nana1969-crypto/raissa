@@ -83,7 +83,7 @@ function punch(t) {
 function camera(t) {
   const i = segIdx(t), s = SEG[i], m = MODES[i], alt = altIdx(i), pr = clamp((t - s.out_in) / s.dur);
   let sc = 1, py = s.cy;
-  if (m === 'hook') { sc = [1.06, 1.15, 1.08][i]; py = 560; if (i === 0) sc += .55 * (1 - eoq(clamp(t / 1.3))); }
+  if (m === 'hook') { sc = [1.06, 1.15, 1.08][i]; py = 560; if (i === 0) sc += .2 * (1 - eoq(clamp(t / .9))); }
   else if (m === 'talk') { sc = alt ? 1.36 : 1.26; py = 850; }
   else if (m === 'top') { sc = alt ? 1.08 : 1.0; py = s.cy; }
   else if (m === 'selfie') { sc = alt ? 1.12 : 1.04; py = 760; }
@@ -193,23 +193,35 @@ function animLetters(root, t, a, step = .028) {
   });
 }
 
-/* 0 — gancho: título "Se eu fosse começar um Instagram do zero" */
-scene(0, 3.05, `<div class="abs" style="left:70px;top:1050px;width:940px">
-  <div class="h1" style="font:800 74px/1.05 var(--sans);letter-spacing:-.015em"></div>
-  <div class="h2" style="font:800 88px/1.05 var(--sans);letter-spacing:-.02em;margin-top:6px"></div>
-  <div class="row" style="gap:22px;margin-top:6px"><span class="do" style="font:800 88px var(--sans)">do</span><span class="dz" style="font:italic 700 96px var(--serif);color:#E9E1FF">…</span></div></div>
+/* 0 — GANCHO (capa animada): legível desde o 1º frame para parar a rolagem */
+const HOOK_B = 2.02;
+const HOOK_W = [['Se', 0], ['eu', .14], ['fosse', .38], ['começar', .76], ['um', 1.18], ['Instagram', 1.58], ['do', 1.82]];
+scene(0, HOOK_B, `<div class="abs" style="left:40px;top:1000px;width:1000px;text-align:center">
+  <div class="hk-pill"><i class="dot"></i>4 passos antes do 1º post</div>
+  <div class="hk-l1">POSTE <span class="hk-nada"><i></i><b>NADA</b></span></div>
+  <div class="hk-l2"><span>antes de ver isso</span><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M6 26 C 150 8, 330 6, 594 20" /></svg></div>
+  <div class="hk-k">${HOOK_W.map(w => `<span>${w[0]}</span>`).join(' ')} <span>zero…</span></div>
 </div>`, function (t) {
-  const el = this.el; fx(el, t, 0, 3.05, { dy: 0, sc: 1, blur: 14, din: .01, dout: .3 });
-  const words = [['Se', 0], ['eu', .14], ['fosse', .38], ['começar', .76]];
-  if (!el.dataset.b) {
-    el.querySelector('.h1').innerHTML = words.map(w => `<span class="ww" style="display:inline-block;margin-right:.22em">${w[0]}</span>`).join('');
-    el.querySelector('.h2').innerHTML = ['um', 'Instagram'].map(w => `<span class="ww2" style="display:inline-block;margin-right:.22em">${w}</span>`).join('');
-    el.dataset.b = 1;
-  }
-  el.querySelectorAll('.ww').forEach((s, i) => { const v = eo(p(t, words[i][1] - .05, .3)); s.style.opacity = v; s.style.transform = `translateY(${(1 - v) * 40}px)`; s.style.filter = `blur(${(1 - v) * 8}px)`; });
-  el.querySelectorAll('.ww2').forEach((s, i) => { const v = eo(p(t, [1.18, 1.58][i] - .05, .3)); s.style.opacity = v; s.style.transform = `translateY(${(1 - v) * 40}px)`; s.style.filter = `blur(${(1 - v) * 8}px)`; });
-  const d = el.querySelector('.do'), v1 = eo(p(t, 1.77, .3)); d.style.opacity = v1;
-  const dz = el.querySelector('.dz'); dz.style.opacity = eo(p(t, 1.9, .2)) * (1 - p(t, 2.05, .1));
+  const el = this.el;
+  // sem fade de entrada: frame 0 já completo; só um "assentamento" de escala
+  const st = eoq(clamp(t / .38)), ex = eio(p(t, HOOK_B - .26, .26));
+  el.style.visibility = 'visible';
+  el.style.opacity = 1 - ex;
+  el.style.transform = `translateY(${-90 * ex}px) scale(${1.07 - .07 * st + .05 * ex})`;
+  el.style.filter = ex > 0 ? `blur(${(ex * 16).toFixed(1)}px)` : 'none';
+  const pill = el.querySelector('.hk-pill'), pv = back(p(t, .12, .4));
+  pill.style.transform = `scale(${.85 + .15 * clamp(pv, 0, 1.2)})`;
+  el.querySelector('.dot').style.opacity = .45 + .55 * (Math.floor(t * 3) % 2 === 0 ? 1 : 0);
+  const nb = el.querySelector('.hk-nada i'), nv = eoq(p(t, .05, .3));
+  nb.style.transform = `scaleX(${nv})`;
+  const path = el.querySelector('path'), L = 600, u = eoq(p(t, .3, .45));
+  path.style.strokeDasharray = L; path.style.strokeDashoffset = L * (1 - u);
+  // karaokê da fala (quem assiste sem som acompanha)
+  el.querySelectorAll('.hk-k span').forEach((sp, i) => {
+    const ws = i < HOOK_W.length ? HOOK_W[i][1] : 2.1;
+    const on = t >= ws - .04;
+    sp.style.color = on ? '#F8F5FF' : 'rgba(248,245,255,.38)';
+  });
 });
 
 /* 0b — card de perfil zerado */
@@ -654,14 +666,22 @@ function updBrand(t) {
 const behind = $('#behind'), personWrap = $('#personWrap'), person = $('#person'), flare = $('#flare');
 /* texto gigante atrás da pessoa */
 const GIANT = [
+  { a: 0, b: HOOK_B, txt: 'NÃO', top: 105, size: 430, w: 900, hook: true },
   { a: 2.05, b: 3.05, txt: 'zero', top: 150, size: 470, w: 700 },
   ...STEP_T.map(([a, b, n]) => ({ a: a - .05, b, txt: n, top: 560, size: 700, w: 600 })),
 ];
-GIANT.forEach(g => { g.el = mk(`<div class="giant" style="top:${g.top}px;font-size:${g.size}px;font-weight:${g.w};line-height:1">${g.txt}</div>`, behind); });
+GIANT.forEach(g => { g.el = mk(`<div class="giant${g.hook ? ' sans' : ''}" style="top:${g.top}px;font-size:${g.size}px;font-weight:${g.w};line-height:1">${g.txt}</div>`, behind); });
 function updGiant(t, c) {
   let any = false;
   GIANT.forEach(g => {
     const on = t >= g.a && t <= g.b; g.el.style.display = on ? '' : 'none'; if (!on) return; any = true;
+    if (g.hook) {   // presente já no frame 0; sai crescendo e desfocando antes do "zero"
+      const st = eoq(clamp(t / .38)), ex = eio(p(t, g.b - .3, .3));
+      g.el.style.opacity = 1 - ex;
+      g.el.style.transform = `translateY(${-40 * ex}px) scale(${1.1 - .1 * st + .25 * ex})`;
+      g.el.style.filter = `blur(${(ex * 22).toFixed(1)}px) drop-shadow(0 24px 60px rgba(30,10,60,.55))`;
+      return;
+    }
     const v = eoq(p(t, g.a, .55)), o = 1 - eio(p(t, g.b - .4, .4));
     g.el.style.opacity = Math.min(clamp(v * 1.6), o);
     g.el.style.transform = `translateY(${(1 - v) * 80 + (t - g.a) * -8}px) scale(${1.25 - .25 * v})`;
@@ -711,14 +731,14 @@ function updPhoneBanner(t) {
   fx(phoneBanner, t, 54.55, 55.7, { dy: -110, sc: 1, blur: 0, din: .35, dout: .2, ease: back });
 }
 /* tremor de impacto (palavras fortes) */
-const SHAKE = [[2.10, 9], [30.17, 5], [76.84, 11], [89.44, 7], [109.59, 9]];
+const SHAKE = [[0.0, 6], [2.10, 9], [30.17, 5], [76.84, 11], [89.44, 7], [109.59, 9]];
 function shake(t) {
   let dx = 0, dy = 0;
   for (const [a, amp] of SHAKE) { const u = t - a; if (u < 0 || u > .32) continue; const e = amp * Math.exp(-u / .09); dx += e * Math.sin(u * 2 * Math.PI * 23); dy += e * Math.cos(u * 2 * Math.PI * 19); }
   return [dx, dy];
 }
 /* luz (light leak) nas transições */
-const FLARES = [0.0, 9.40, 33.17, 55.83, 79.37, 98.95, 125.15];
+const FLARES = [1.92, 9.40, 33.17, 55.83, 79.37, 98.95, 125.15];
 function updFlare(t) {
   let best = 0, pos = 0;
   for (const a of FLARES) { const u = (t - a + .15) / 1.1; if (u >= 0 && u <= 1) { const v = Math.sin(Math.PI * u); if (v > best) { best = v; pos = u; } } }
@@ -769,7 +789,7 @@ window.renderFrame = async function (f) {
   captions(t, c.m);
   grain.src = `assets/grain${f % 8}.jpg`; await grain.decode().catch(() => { });
   // fade in do primeiro frame
-  $('#stage').style.filter = t < .12 ? `brightness(${1 + (1 - t / .12) * 1.2})` : 'none';
+  $('#stage').style.filter = 'none';
   return true;
 };
 window.ready = (async () => { await document.fonts.ready; for (const f of [...document.fonts]) { } await Promise.all([...document.images].map(i => i.decode().catch(() => { }))); return true; })();
