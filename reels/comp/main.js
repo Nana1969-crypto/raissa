@@ -129,7 +129,7 @@ function captions(t, mode) {
     capCur = k;
     cap.innerHTML = CH[k].map(w => {
       const txt = w.w.replace(/[.,;:]$/, '');
-      return KW.has(norm(w.w)) ? `<span class="w k"><span>${txt}</span></span>` : `<span class="w">${txt}</span>`;
+      return KW.has(norm(w.w)) ? `<span class="w k"><i class="bg"></i><span class="tx">${txt}</span></span>` : `<span class="w">${txt}</span>`;
     }).join(' ');
   }
   const Y = { hook: 1470, talk: 1365, top: 1455, phone: 1445, selfie: 1540 }[mode] || 1400;
@@ -142,6 +142,9 @@ function captions(t, mode) {
     const on = t >= w.s - .05 && t < w.e + .05;
     sp.style.transform = `translateY(${(1 - v) * 16}px) scale(${on && sp.classList.contains('k') ? 1.06 : 1})`;
     sp.style.filter = v < 1 ? `blur(${(1 - v) * 6}px)` : 'none';
+    const bg = sp.querySelector('.bg');
+    if (bg) { const u = eoq(p(t, w.s - .03, .24)); bg.style.transform = `scaleX(${u})`; bg.style.opacity = u > 0 ? 1 : 0;
+      sp.style.transform = `translateY(${(1 - v) * 16}px) scale(${1 + .08 * Math.sin(Math.PI * clamp((t - w.s) / .3))})`; }
   });
 }
 
@@ -175,7 +178,7 @@ function updWipe(t) {
     const ya = 1920 - 4700 * eio(clamp(u)), yb = 1920 - 4700 * eio(clamp(u - .09));
     wipeA.style.top = ya + 'px'; wipeB.style.top = yb + 'px';
     wipeA.style.transform = wipeB.style.transform = 'skewY(-9deg)';
-    wipeNum.textContent = '0' + (k + 1);
+    wipeNum.textContent = '';
     wipeNum.style.top = (960 - ya - 300) + 'px';
   });
   wipeA.style.display = wipeB.style.display = on ? 'block' : 'none';
@@ -194,8 +197,7 @@ function animLetters(root, t, a, step = .028) {
 scene(0, 3.05, `<div class="abs" style="left:70px;top:1050px;width:940px">
   <div class="h1" style="font:800 74px/1.05 var(--sans);letter-spacing:-.015em"></div>
   <div class="h2" style="font:800 88px/1.05 var(--sans);letter-spacing:-.02em;margin-top:6px"></div>
-  <div class="row" style="gap:22px;align-items:flex-end;margin-top:-10px"><span class="do" style="font:800 74px var(--sans);padding-bottom:42px">do</span>
-  <span class="z serif grad" style="font:italic 700 250px/1 var(--serif);padding-right:30px">zero</span><span class="zs" style="color:#D9CCFF;font-size:70px;margin-left:-40px;margin-bottom:150px">${ico('spark')}</span></div>
+  <div class="row" style="gap:22px;margin-top:6px"><span class="do" style="font:800 88px var(--sans)">do</span><span class="dz" style="font:italic 700 96px var(--serif);color:#E9E1FF">…</span></div></div>
 </div>`, function (t) {
   const el = this.el; fx(el, t, 0, 3.05, { dy: 0, sc: 1, blur: 14, din: .01, dout: .3 });
   const words = [['Se', 0], ['eu', .14], ['fosse', .38], ['começar', .76]];
@@ -207,10 +209,7 @@ scene(0, 3.05, `<div class="abs" style="left:70px;top:1050px;width:940px">
   el.querySelectorAll('.ww').forEach((s, i) => { const v = eo(p(t, words[i][1] - .05, .3)); s.style.opacity = v; s.style.transform = `translateY(${(1 - v) * 40}px)`; s.style.filter = `blur(${(1 - v) * 8}px)`; });
   el.querySelectorAll('.ww2').forEach((s, i) => { const v = eo(p(t, [1.18, 1.58][i] - .05, .3)); s.style.opacity = v; s.style.transform = `translateY(${(1 - v) * 40}px)`; s.style.filter = `blur(${(1 - v) * 8}px)`; });
   const d = el.querySelector('.do'), v1 = eo(p(t, 1.77, .3)); d.style.opacity = v1;
-  const z = el.querySelector('.z'), v = p(t, 2.02, .5);
-  z.style.opacity = clamp(v * 3); z.style.transform = `scale(${lerp(1.6, 1, eoq(v))})`; z.style.transformOrigin = '20% 80%';
-  z.style.filter = v < 1 ? `blur(${(1 - eoq(v)) * 14}px)` : 'none';
-  const zs = el.querySelector('.zs'), v2 = back(p(t, 2.3, .5)); zs.style.opacity = clamp(v2); zs.style.transform = `scale(${v2}) rotate(${(1 - v2) * 90 + t * 40}deg)`;
+  const dz = el.querySelector('.dz'); dz.style.opacity = eo(p(t, 1.9, .2)) * (1 - p(t, 2.05, .1));
 });
 
 /* 0b — card de perfil zerado */
@@ -250,7 +249,7 @@ const STEP_T = [
   [79.52, 86.05, '04', 'Consistência', 'constância vence intensidade'],
 ];
 STEP_T.forEach(([a, b, n, title, sub], k) => {
-  scene(a, b, `<div class="abs stepT"><div class="num">${n}</div>
+  scene(a, b, `<div class="abs stepT">
     <div class="label"><span class="ln"></span>passo ${n} de 04</div>
     <h1>${letters(title)}</h1><h2>${sub} <span class="sp" style="display:inline-block;color:#D9CCFF;font-size:40px;vertical-align:4px;margin-left:8px">${ico('spark')}</span></h2><div class="bar"></div></div>`,
     function (t) {
@@ -259,7 +258,7 @@ STEP_T.forEach(([a, b, n, title, sub], k) => {
       const lb = el.querySelector('.label'), v = eo(p(t, a, .5)); lb.style.opacity = v; lb.style.transform = `translateX(${(1 - v) * -40}px)`;
       const h2 = el.querySelector('h2'), v2 = eo(p(t, a + .55, .5)); h2.style.opacity = v2; h2.style.transform = `translateY(${(1 - v2) * 20}px)`;
       el.querySelector('.bar').style.width = (eo(p(t, a + .5, .8)) * 300) + 'px';
-      const nm = el.querySelector('.num'), v3 = eo(p(t, a, .9)), h1 = el.querySelector('h1'); nm.style.top = (h1.offsetTop + h1.offsetHeight - 10) + 'px'; nm.style.opacity = v3; nm.style.transform = `translateX(${(1 - v3) * 80 - (t - a) * 6}px)`;
+       
       const sp = el.querySelector('.sp'); const pulse = k === 3 ? Math.exp(-Math.max(0, t - 84.07) * 2.5) * (t > 84.07) : 0;
       const v4 = back(p(t, a + .7, .5)); sp.style.opacity = clamp(v4); sp.style.transform = `scale(${v4 * (1 + .6 * pulse)}) rotate(${t * 30}deg)`;
       if (k === 3) { el.querySelector('h1').style.textShadow = `0 0 ${40 * pulse}px rgba(155,130,255,${.9 * pulse})`; }
@@ -650,6 +649,97 @@ function updBrand(t) {
   o.forEach(([s, x, y, r, w]) => { const e = $(s); e.style.left = (x + Math.cos(t * w * 2) * r - 260) + 'px'; e.style.top = (y + Math.sin(t * w * 2.6) * r - 260) + 'px'; });
 }
 
+
+/* ================= v2: efeitos de tendência ================= */
+const behind = $('#behind'), personWrap = $('#personWrap'), person = $('#person'), flare = $('#flare');
+/* texto gigante atrás da pessoa */
+const GIANT = [
+  { a: 2.05, b: 3.05, txt: 'zero', top: 150, size: 470, w: 700 },
+  ...STEP_T.map(([a, b, n]) => ({ a: a - .05, b, txt: n, top: 560, size: 700, w: 600 })),
+];
+GIANT.forEach(g => { g.el = mk(`<div class="giant" style="top:${g.top}px;font-size:${g.size}px;font-weight:${g.w};line-height:1">${g.txt}</div>`, behind); });
+function updGiant(t, c) {
+  let any = false;
+  GIANT.forEach(g => {
+    const on = t >= g.a && t <= g.b; g.el.style.display = on ? '' : 'none'; if (!on) return; any = true;
+    const v = eoq(p(t, g.a, .55)), o = 1 - eio(p(t, g.b - .4, .4));
+    g.el.style.opacity = Math.min(clamp(v * 1.6), o);
+    g.el.style.transform = `translateY(${(1 - v) * 80 + (t - g.a) * -8}px) scale(${1.25 - .25 * v})`;
+    g.el.style.filter = `blur(${(1 - v) * 18}px) drop-shadow(0 20px 50px rgba(40,20,90,.45))`;
+  });
+  return any;
+}
+/* notificações */
+const TOASTS = [
+  { a: 102.45, b: 104.85, y: 270, title: 'Seu post foi publicado', body: '0 curtidas · 0 comentários', tm: 'agora', ic: 'image' },
+  { a: 103.2, b: 104.85, y: 270, title: 'Seu post foi publicado', body: '0 curtidas · 0 comentários', tm: 'agora', ic: 'image' },
+  { a: 103.95, b: 104.85, y: 270, title: 'Seu post foi publicado', body: '1 curtida · 0 comentários', tm: 'agora', ic: 'image' },
+  { a: 122.05, b: 123.7, y: 270, title: 'Reels enviado ✓', body: 'Amiga e Amigo receberam seu envio', tm: 'agora', ic: 'send' },
+];
+TOASTS.forEach(o => { o.el = mk(`<div class="toast"><div class="ap"><img src="assets/mono.png"></div><div><div class="tt">${o.title}</div><div class="bd">${o.body}</div></div><div class="tm">${o.tm}</div></div>`); });
+function updToasts(t) {
+  TOASTS.forEach((o, i) => {
+    // empilhamento: toasts posteriores do mesmo grupo empurram este para baixo
+    let push = 0; TOASTS.forEach((q, j) => { if (j > i && q.b === o.b && t >= q.a) push += 112 * eoq(p(t, q.a, .35)); });
+    const v = fx(o.el, t, o.a, o.b, { dy: -150, sc: .94, blur: 6, din: .45, dout: .3, ease: x => back(x) });
+    o.el.style.top = (o.y + push) + 'px';
+    if (v) o.el.style.opacity = v * (1 - .25 * clamp(push / 224));
+  });
+}
+/* compositor de publicação digitando (antes de criar conteúdo) */
+const COMP_TXT = 'Sobre o que eu posto hoje?';
+const composer = mk(`<div class="abs glass" style="left:90px;top:270px;width:900px;padding:30px 34px;border-radius:36px">
+  <div class="row" style="gap:18px"><div class="ap" style="width:64px;height:64px;border-radius:50%;background:#1E1630;display:flex;align-items:center;justify-content:center;border:2px solid #CDBDFF"><img src="assets/mono.png" style="width:50px"></div>
+  <div><div style="font:700 28px var(--sans)">Nova publicação</div><div style="font:500 22px var(--sans);color:var(--muted)">Escreva uma legenda…</div></div>
+  <div class="chip" style="margin-left:auto;font-size:22px;padding:10px 20px;opacity:.5">Publicar</div></div>
+  <div class="ty serif" style="font:italic 500 52px/1.2 var(--serif);margin-top:26px;min-height:64px"><span class="tx"></span><span class="cur" style="display:inline-block;width:4px;height:52px;background:#CDBDFF;vertical-align:-8px;margin-left:4px"></span></div></div>`);
+const COMP_A = 13.45, COMP_CPS = 19;  // caracteres por segundo
+function updComposer(t) {
+  fx(composer, t, 13.33, 15.72, { dy: -40, din: .4, dout: .3 });
+  const n = clamp(Math.floor((t - COMP_A - .3) * COMP_CPS), 0, COMP_TXT.length);
+  composer.querySelector('.tx').textContent = COMP_TXT.slice(0, n);
+  composer.querySelector('.cur').style.opacity = (Math.floor(t * 2.2) % 2 === 0 || n < COMP_TXT.length) ? 1 : 0;
+}
+/* banner dentro do celular: novo seguidor */
+let phoneBanner = null;
+function updPhoneBanner(t) {
+  const scr = document.querySelector('#screen'); if (!scr) return;
+  if (!phoneBanner) phoneBanner = mk(`<div class="abs" style="left:12px;right:12px;top:10px;height:86px;border-radius:24px;background:rgba(250,248,255,.97);box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:14px;padding:0 16px;z-index:5;font-family:var(--sans)">
+    <div style="width:52px;height:52px;border-radius:50%;background:#E8CFC5;display:flex;align-items:center;justify-content:center;font:italic 600 26px var(--serif);color:#1E1630">A</div>
+    <div style="font:500 18px/1.3 var(--sans);color:#222"><b>ana.marketing</b> começou a seguir você.</div>
+    <div style="margin-left:auto;background:#7B61FF;color:#fff;border-radius:10px;padding:8px 14px;font:700 16px var(--sans)">Seguir</div></div>`, scr);
+  fx(phoneBanner, t, 54.55, 55.7, { dy: -110, sc: 1, blur: 0, din: .35, dout: .2, ease: back });
+}
+/* tremor de impacto (palavras fortes) */
+const SHAKE = [[2.10, 9], [30.17, 5], [76.84, 11], [89.44, 7], [109.59, 9]];
+function shake(t) {
+  let dx = 0, dy = 0;
+  for (const [a, amp] of SHAKE) { const u = t - a; if (u < 0 || u > .32) continue; const e = amp * Math.exp(-u / .09); dx += e * Math.sin(u * 2 * Math.PI * 23); dy += e * Math.cos(u * 2 * Math.PI * 19); }
+  return [dx, dy];
+}
+/* luz (light leak) nas transições */
+const FLARES = [0.0, 9.40, 33.17, 55.83, 79.37, 98.95, 125.15];
+function updFlare(t) {
+  let best = 0, pos = 0;
+  for (const a of FLARES) { const u = (t - a + .15) / 1.1; if (u >= 0 && u <= 1) { const v = Math.sin(Math.PI * u); if (v > best) { best = v; pos = u; } } }
+  flare.style.opacity = best * .55;
+  if (best > 0) flare.style.background = `radial-gradient(700px 520px at ${-10 + pos * 120}% ${30 + pos * 30}%, rgba(205,189,255,.9), transparent 60%),
+    radial-gradient(520px 420px at ${110 - pos * 110}% ${70 - pos * 20}%, rgba(240,138,166,.55), transparent 60%)`;
+}
+/* pulso no tempo forte da música (monograma da trilha de passos) */
+const DOWN = (window.BEATS || []).filter(b => b.bib === 0 && !['intro', 'break'].includes(b.sec)).map(b => b.t);
+function beatPulse(t) { let v = 0; for (const d of DOWN) { const u = t - d; if (u >= 0 && u < .35) v = Math.max(v, Math.exp(-u / .1)); } return v; }
+function updV2(t, c, f) {
+  const any = updGiant(t, c);
+  personWrap.style.display = behind.style.display = any ? '' : 'none';
+  if (any) {
+    const tf = `translate(${c.tx.toFixed(2)}px,${c.ty.toFixed(2)}px) scale(${c.sc.toFixed(4)})`;
+    personWrap.style.transform = tf;
+    const src = `matte/${String(Math.min(f, NF_VIDEO - 1)).padStart(5, '0')}.png`;
+    return src;
+  }
+  return null;
+}
 /* ---------- loop ---------- */
 const vid = $('#vid'), grain = $('#grain');
 window.renderFrame = async function (f) {
@@ -671,6 +761,11 @@ window.renderFrame = async function (f) {
     if (on) sc.update.call(sc, t);
   }
   updTracker(t); updWipe(t); updBrand(t);
+  updToasts(t); updComposer(t); updPhoneBanner(t); updFlare(t);
+  const mt = updV2(t, c, f);
+  if (mt && !person.src.endsWith(mt)) { person.src = mt; await person.decode().catch(() => { }); }
+  const bp_ = beatPulse(t); tracker.querySelector('img').style.transform = `scale(${1 + .12 * bp_})`; tracker.querySelector('img').style.filter = `drop-shadow(0 0 ${14 * bp_}px rgba(205,189,255,${.9 * bp_}))`;
+  const [sx, sy] = shake(t); $('#stage').style.transform = (sx || sy) ? `translate(${sx.toFixed(2)}px,${sy.toFixed(2)}px) scale(1.02)` : 'none';
   captions(t, c.m);
   grain.src = `assets/grain${f % 8}.jpg`; await grain.decode().catch(() => { });
   // fade in do primeiro frame
