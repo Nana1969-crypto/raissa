@@ -2,6 +2,8 @@
 'use strict';
 const FPS = 30, DUR = 128.6, NF_VIDEO = 3784;
 const SEG = TL.segments, W = TL.words;
+// "Por que" (explicativo) -> "Porque"
+for (let i = 0; i + 1 < W.length; i++) if (W[i].w === 'Por' && W[i + 1].w === 'que' && W[i].clip === '04') { W[i].w = 'Porque'; W[i].e = W[i + 1].e; W.splice(i + 1, 1); }
 const $ = s => document.querySelector(s);
 const layer = $('#layer');
 
@@ -105,7 +107,15 @@ const CH = [];
     const chars = cur.map(x => x.w).join(' ').length, punct = /[.,!?]$/.test(w.w);
     const gap = nx ? nx.s - w.e : 9, clipEnd = !nx || nx.clip !== w.clip;
     const nxLen = nx ? nx.w.length + 1 : 0;
-    if (!nx || clipEnd || gap > .45 || (punct && cur.length >= 2) || cur.length >= 4 || chars + nxLen > 20 || (punct && chars >= 8)) { CH.push(cur); cur = []; }
+    const endS = /[.!?]$/.test(w.w);
+    const hard = !nx || clipEnd || endS || gap > .45 || (punct && cur.length >= 2) || (punct && chars >= 7);
+    const soft = cur.length >= 4 || chars + nxLen > 20;
+    if (hard) { CH.push(cur); cur = []; }
+    else if (soft && !['presença digital', 'identidade visual', 'lugar nenhum', 'foto de', 'estratégia de'].includes(norm(w.w) + ' ' + norm(nx.w))) {
+      const STOP = new Set(['a', 'o', 'de', 'e', 'um', 'uma', 'que', 'pra', 'em', 'com', 'do', 'no', 'por', 'só', 'eu', 'você', 'meu']);
+      if (cur.length > 2 && STOP.has(norm(w.w))) { const last = cur.pop(); CH.push(cur); cur = [last]; }
+      else { CH.push(cur); cur = []; }
+    }
   }
   CH.forEach((c, k) => { c.a = c[0].s - .06; c.b = Math.min(CH[k + 1] ? CH[k + 1][0].s - .06 : 1e9, c[c.length - 1].e + .7); });
   CH.forEach((c, k) => { if (CH[k + 1]) c.b = Math.min(c.b, CH[k + 1][0].s - .06); });
