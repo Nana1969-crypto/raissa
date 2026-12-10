@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa — Instagram do zero</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--sans);color:var(--white);
+    background:
+      radial-gradient(760px 620px at 50% 46%, rgba(123,97,255,.55), transparent 65%),
+      radial-gradient(700px 700px at 95% 8%, rgba(155,130,255,.35), transparent 60%),
+      radial-gradient(800px 800px at 0% 95%, rgba(232,207,197,.18), transparent 60%),
+      linear-gradient(170deg,#1C1430 0%,#120E1A 55%,#0D0913 100%)}
+  .grid{position:absolute;inset:0;opacity:.08;background-image:linear-gradient(rgba(205,189,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(205,189,255,1) 1px,transparent 1px);
+    background-size:90px 90px;mask-image:radial-gradient(ellipse at 50% 35%,#000 25%,transparent 70%)}
+  .zero{position:absolute;left:0;width:1080px;top:335px;text-align:center;font:italic 700 500px/1 var(--serif);
+    background:linear-gradient(180deg,#FFFFFF 0%,#D9CBFF 40%,#8E74FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 24px 60px rgba(40,20,90,.55))}
+  .pessoa{position:absolute;left:0;top:325px;width:1080px;height:1920px;filter:drop-shadow(0 0 40px rgba(155,130,255,.35))}
+  .fade{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(0deg,rgba(13,9,19,.97) 0%,rgba(13,9,19,.85) 40%,rgba(13,9,19,0) 100%)}
+  .top{position:absolute;left:70px;right:70px;top:290px;text-align:center}
+  .top .label{font-size:26px}
+  .top h1{font:600 76px/1.08 var(--serif);margin-top:18px;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+  .bot{position:absolute;left:70px;right:70px;top:1330px;text-align:center}
+  .bot h2{font:italic 600 84px/1.05 var(--serif)}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  .chips div{display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:26px;background:rgba(40,29,60,.85);border:1.5px solid rgba(205,189,255,.28);font:700 30px var(--sans);text-align:left}
+  .chips b{font:italic 600 40px/1 var(--serif);background:linear-gradient(100deg,#F3EEFF,#9C83FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);height:74px;opacity:.95}
+  .spark{position:absolute;color:#E9E1FF;filter:drop-shadow(0 0 16px rgba(205,189,255,.9))}
+</style>
+</head>
+<body>
+<div id="c">
+  <div class="grid"></div>
+  <div class="zero">zero</div>
+  <img class="pessoa" src="../capa/pessoa.png">
+  <div class="fade"></div>
+  <div class="top">
+    <div class="label">social media · do zero</div>
+    <h1>Se eu começasse um<br>Instagram do</h1>
+  </div>
+  <svg class="spark" style="left:905px;top:365px;width:70px;height:70px" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>
+  <svg class="spark" style="left:110px;top:795px;width:40px;height:40px;opacity:.8" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>
+  <div class="bot">
+    <h2 class="grad">4 passos antes de postar</h2>
+    <div class="chips">
+      <div><b>01</b>Posicionamento</div><div><b>02</b>Perfil</div>
+      <div><b>03</b>Estratégia</div><div><b>04</b>Consistência</div>
+    </div>
+  </div>
+  <img class="logo" src="assets/mono.png">
+</div>
+</body>
+</html>
