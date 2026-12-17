@@ -486,8 +486,8 @@ for (let k = 1; k < 4; k++) sfx(T.perfil - .3 + 1.8 * k / 4, 'blipf', .1, 0, 990
 sfx(T.diferente, 'chime', .1);
 
 /* 7a — apresentação: logo + o que eu faço */
-scene(T.apresentar2 - .2, T.seInteresse - .15, `<div class="abs" style="left:110px;top:150px;width:860px;text-align:center">
-  <div class="lg glass" style="padding:34px 30px 30px;border-radius:40px;display:inline-block"><img src="assets/logo.png" style="width:470px;display:block;margin:0 auto"></div>
+scene(T.apresentar2 - .2, T.seInteresse - .15, `<div class="abs" style="left:40px;top:150px;width:1000px;text-align:center">
+  <div class="lg" style="padding:36px 44px;border-radius:40px;display:inline-block;background:rgba(6,5,10,.86);border:1.5px solid rgba(185,166,255,.32);box-shadow:0 30px 80px rgba(0,0,0,.55)"><img src="assets/logo_horizontal.png" style="width:720px;display:block"></div>
   <div class="sv" style="display:flex;gap:14px;justify-content:center;margin-top:20px">
     <div class="s1 chip" style="font-size:30px;gap:12px;background:rgba(123,97,255,.9);color:#fff;border-color:transparent">${ico('pen', 2)} Criação de conteúdos</div>
     <div class="s2 chip" style="font-size:30px;gap:12px;background:#FFFFFF;color:#14111D;border-color:transparent">${ico('target', 2)} Estratégia</div></div>
@@ -526,7 +526,7 @@ sfx(T.euQuero + .85, 'sent', .3); sfx(T.direct - .35, 'swipe', .14); sfx(T.direc
 
 /* 7c — encerramento: Vamos conversar */
 scene(T.vamos - .15, DUR, `<div class="abs" style="left:0;top:130px;width:1080px;text-align:center">
-  <img class="lg" src="assets/logo.png" style="width:380px;filter:drop-shadow(0 20px 50px rgba(0,0,0,.6))">
+  <div class="lg" style="display:inline-block;padding:30px 40px;border-radius:36px;background:rgba(6,5,10,.82);box-shadow:0 30px 80px rgba(0,0,0,.5)"><img src="assets/logo_horizontal.png" style="width:700px;display:block"></div>
   <div class="vc" style="margin-top:18px;font:800 84px/1 var(--sans);letter-spacing:-.04em;text-shadow:0 6px 30px rgba(0,0,0,.6)">Vamos <span class="serif" style="font-size:104px;color:#B9A6FF">conversar?</span></div>
 </div>`, function (t) {
   const el = this.el; fx(el, t, this.a, this.b + 1, { dy: 40, din: .5 });
