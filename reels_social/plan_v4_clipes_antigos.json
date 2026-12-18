@@ -1,0 +1,65 @@
+{
+ "_doc": "ordem dos clipes na edição e cortes manuais [clipe, início, fim] em segundos do arquivo original",
+ "order": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12",
+  "14",
+  "16",
+  "18",
+  "17",
+  "19",
+  "21"
+ ],
+ "dropped": {
+  "05": "tomada incompleta do 06",
+  "13": "tomada anterior do 14",
+  "15": "tomada anterior do 16",
+  "20": "versão alternativa da frase final do 19"
+ },
+ "cuts": [
+  [
+   "08",
+   24.62,
+   99
+  ],
+  [
+   "10",
+   0,
+   16.6
+  ],
+  [
+   "21",
+   0,
+   33.6
+  ],
+  [
+   "21",
+   45.4,
+   99
+  ],
+  [
+   "14",
+   0,
+   5.5
+  ],
+  [
+   "18",
+   0,
+   3.7
+  ],
+  [
+   "18",
+   7.4,
+   17.45
+  ]
+ ]
+}

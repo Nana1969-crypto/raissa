@@ -92,6 +92,14 @@ function segIdx(t) { let i = 0; for (let k = 0; k < SEG.length; k++) if (SEG[k].
 const MODE_SC = { wide: 1.0, mid: 1.13, close: 1.3, low: 1.0, tight: 1.45 };
 const MODE_PY = { wide: 900, mid: 880, close: 820, low: 1010, tight: 800 };
 function camMode(t) { let m = CAM[0]; for (const c of CAM) if (c[0] <= t + 1e-6) m = c; return m; }
+/* v2: o rosto ocupa mais o quadro, então o modo "low" desce o vídeo e libera uma faixa de marca no topo
+   para os gráficos (transição suave de .4 s entre modos) */
+const MODE_DROP = { low: 150 };
+function camDrop(t) {
+  let k = 0; for (let i = 0; i < CAM.length; i++) if (CAM[i][0] <= t + 1e-6) k = i;
+  const cur = MODE_DROP[CAM[k][1]] || 0, prev = k ? (MODE_DROP[CAM[k - 1][1]] || 0) : cur;
+  return lerp(prev, cur, eio(p(t, CAM[k][0], .4)));
+}
 function punch(t) {
   let z = 0;
   for (const [a, amt] of PUNCH) {
@@ -118,6 +126,7 @@ function camera(t) {
   sc *= 1 + punch(t);
   let tx = 540 - s.cx * sc + Math.sin(t * .6) * 5, ty = py - s.cy * sc + Math.cos(t * .47) * 5;
   tx = Math.min(0, Math.max(1080 - 1080 * sc, tx)); ty = Math.min(0, Math.max(1920 - 1920 * sc, ty));
+  const drop = camDrop(t); ty += drop;
   // pip: encaixa o enquadramento dentro do card
   const pv = pipAmount(t);
   let box = null;
@@ -129,7 +138,7 @@ function camera(t) {
     tx = lerp(tx, ptx, pv); ty = lerp(ty, pty, pv); sc = lerp(sc, psc, pv);
     box = [lerp(0, B.top, pv), lerp(0, 1080 - B.left - B.w, pv), lerp(0, 1920 - B.top - B.h, pv), lerp(0, B.left, pv), lerp(0, B.r, pv)];
   }
-  return { sc, tx, ty, m, i, s, pv, box };
+  return { sc, tx, ty, m, i, s, pv, box, drop: drop * (1 - pv) };
 }
 
 /* ---------- legendas ---------- */

@@ -30,6 +30,11 @@ if os.path.exists(f'{S}/words_override.json'):
     words.sort(key=lambda w: w['s'])
 for w in words:
     w['w'] = FIX.get(w['w'], w['w'])
+# v2: "des…pertar" tem uma micro pausa no meio e o reconhecimento ouve "apertar" (a tomada antiga confirma "despertar");
+# no início, "Você já ouviu falar" (transcrição do áudio original)
+for i, w in enumerate(words):
+    if w['w'].lower() == 'apertar': w['w'] = 'despertar'
+    if w['w'] == 'viu' and i and words[i - 1]['w'] == 'já': w['w'] = 'ouviu'
 # correções pontuais de reconhecimento
 for i, w in enumerate(words):
     if w['w'] == 'Sua' and i + 1 < len(words) and words[i + 1]['w'].lower().startswith('criatividade'):

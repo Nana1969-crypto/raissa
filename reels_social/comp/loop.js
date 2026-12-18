@@ -33,7 +33,8 @@ window.renderFrame = async function (f) {
     const [tp, r, b, l, rad] = c.box;
     camBox.style.clipPath = `inset(${tp.toFixed(1)}px ${r.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round ${rad.toFixed(1)}px)`;
   } else camBox.style.clipPath = 'none';
-  $('#bgbrand').style.opacity = c.pv > 0 || BGFULL(t) ? 1 : 0;
+  $('#bgbrand').style.opacity = c.pv > 0 || c.drop > .5 || BGFULL(t) ? 1 : 0;
+  const ed = $('#camEdge'); ed.style.opacity = clamp(c.drop / 60); ed.style.top = (c.ty - 2).toFixed(1) + 'px';
   camBox.style.opacity = 1 - BGFULL(t);
   $('#scrimTop').style.opacity = (TOPSCRIM(t)) * (1 - c.pv);
   $('#scrimBot').style.opacity = 1 - c.pv;
