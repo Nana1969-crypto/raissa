@@ -77,17 +77,29 @@ const cta = (tag, q) => page(tag, `<div class="h2">${q}</div>
 
 const S = {
   sobre: [
-    photo('Sobre mim', 's1_roxo.jpg', '50% 0%', 1920, `<div class="h1">Oi, eu sou<br>a <span class="sf">Raíssa</span> <span class="spark" style="font-size:80px">✦</span></div>
-      <div style="margin-top:30px;display:flex;align-items:center;justify-content:space-between"><span class="pill" style="font:800 56px/1.25 B">Social Media</span><img src="assets/logo.png" style="width:380px"></div>`),
-    photo('Sobre mim', 's2_sorrindo.jpg', '50% 20%', 1380, `<div class="h2">Eu trabalho com</div>
-      <div class="p" style="margin-top:22px;font-size:46px;color:#fff"><span class="pill" style="font-weight:800">criação de conteúdos</span> e <span class="pill" style="font-weight:800">estratégias</span> para as redes sociais.</div>`),
-    photo('Sobre mim', 's3_bracos.jpg', '50% 30%', 1380, `<div class="h2" style="font-size:72px">Social media é <span class="sf">muito mais</span> do que postar</div>
-      <div class="p" style="margin-top:22px">É cuidar da <b>comunicação de marcas, empresas e pessoas</b> nas redes sociais.</div>`),
-    photo('Sobre mim', 's4_selfie.jpg', '50% 25%', 1380, `<div class="label" style="font:700 28px B;letter-spacing:.16em;text-transform:uppercase;color:#B9A6FF">meu objetivo</div>
-      <div class="h2" style="margin-top:16px;font-size:72px">Ajudar a sua marca a construir uma <span class="sf">presença digital</span></div>`),
-    photo('Sobre mim', 's5_sorriso.jpg', '50% 20%', 1380, `<div class="h2">Vamos <span class="sf">conversar?</span></div>
-      <div style="margin-top:44px"><span class="btn">${ico('send', 2.2)} Me chama no direct</span></div>
-      <img src="assets/logo.png" style="width:440px;margin-top:56px">`),
+    photo('Sobre mim', 's1_roxo.jpg', '50% 0%', 1920, `<img src="assets/logo.png" style="width:720px;display:block;margin-bottom:46px">
+      <div class="h1" style="font-size:104px">Oi, eu sou<br>a <span class="sf">Raíssa</span> <span class="spark" style="font-size:76px">✦</span></div>
+      <div style="margin-top:26px"><span class="pill" style="font:800 52px/1.25 B">Social Media</span></div>
+      <div class="p" style="margin-top:24px;font-size:38px">Criação de conteúdos e estratégias para as redes sociais.</div>`),
+    page('Sobre mim', `<div class="h2">O que eu <span class="sf">faço</span></div>
+      <div class="p" style="margin-top:22px">Cuido da <b>comunicação de marcas, empresas e pessoas</b> nas redes sociais, do planejamento aos resultados:</div>
+      ${it('cal', 'Planejamento', 'calendário editorial e ideias organizadas')}
+      ${it('pen', 'Criação de conteúdos', 'vídeos, fotografias, artes e legendas')}
+      ${it('target', 'Estratégia', 'cada publicação com uma proposta')}
+      ${it('chart', 'Resultados', 'análise do público para melhorar sempre')}`),
+    page('Sobre mim', `<div class="label" style="font:700 30px B;letter-spacing:.16em;text-transform:uppercase;color:#B9A6FF">como eu enxergo o trabalho</div>
+      <div class="h2" style="margin-top:20px">Social media é <span class="sf">muito mais</span> do que postar</div>
+      <div class="card" style="margin-top:46px">
+        <div style="display:flex;flex-direction:column;gap:22px;font:700 42px/1.2 B">
+          <div class="row" style="display:flex;align-items:center;gap:22px"><span class="ib" style="width:84px;height:84px;font-size:46px">${ico('bulb', 2)}</span>Ideias <span style="color:#B9A6FF">${ico('arrow', 2)}</span> conteúdos</div>
+          <div class="row" style="display:flex;align-items:center;gap:22px"><span class="ib" style="width:84px;height:84px;font-size:46px">${ico('image', 2)}</span>Conteúdos <span style="color:#B9A6FF">${ico('arrow', 2)}</span> comunicação</div>
+          <div class="row" style="display:flex;align-items:center;gap:22px"><span class="ib" style="width:84px;height:84px;font-size:46px">${ico('users', 2)}</span>Conexões entre marcas e pessoas</div>
+        </div></div>
+      <div class="card" style="margin-top:26px;background:#fff;color:#14111D;font:700 40px/1.25 B"><span style="color:#5B2EE0;font:800 26px B;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:10px">meu objetivo</span>Ajudar a sua marca a construir e fortalecer a sua <span class="sf" style="color:#5B2EE0">presença digital</span>.</div>`),
+    photo('Sobre mim', 's2_sorrindo.jpg', '50% 20%', 1380, `<div class="h2">Vamos <span class="sf">conversar?</span></div>
+      <div class="p" style="margin-top:18px">Conte sobre o seu negócio e vamos pensar juntos na comunicação da sua marca.</div>
+      <div style="margin-top:40px"><span class="btn">${ico('send', 2.2)} Me chama no direct</span></div>
+      <img src="assets/logo.png" style="width:440px;margin-top:48px">`),
   ],
   servicos: [
     page('Serviços', `<div class="h1">Meus<br><span class="sf">serviços</span></div>
