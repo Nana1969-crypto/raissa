@@ -19,12 +19,12 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:B;color:#fff}
 .ftr{position:absolute;left:90px;right:90px;top:1585px;padding-top:24px;border-top:1.5px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;font:600 23px B;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);z-index:3}
 .main{position:absolute;left:90px;right:90px;top:340px;bottom:360px;display:flex;flex-direction:column;justify-content:center;z-index:2}
 .kick{font:700 25px B;letter-spacing:.24em;text-transform:uppercase;color:#8E74FF;margin-bottom:26px}
-.ttl{font:800 96px/1.02 B;letter-spacing:-.042em}
+.ttl{font:800 88px/1.02 B;letter-spacing:-.042em}
 .em{font:italic 400 1.14em/1 S;letter-spacing:-.01em;color:#B9A6FF}
-.lead{font:500 39px/1.42 B;color:#C9C2DD;margin-top:34px}
+.lead{font:500 37px/1.4 B;color:#C9C2DD;margin-top:26px}
 .lead b{color:#fff;font-weight:700}
-.rows{margin-top:52px;border-bottom:1.5px solid rgba(255,255,255,.14)}
-.row{display:grid;grid-template-columns:96px 1fr;align-items:baseline;padding:28px 0;border-top:1.5px solid rgba(255,255,255,.14)}
+.rows{margin-top:40px;border-bottom:1.5px solid rgba(255,255,255,.14)}
+.row{display:grid;grid-template-columns:96px 1fr;align-items:baseline;padding:22px 0;border-top:1.5px solid rgba(255,255,255,.14)}
 .row i{font:italic 400 48px/1 S;color:#8E74FF}
 .row b{display:block;font:700 42px/1.15 B;letter-spacing:-.015em}
 .row span{display:block;font:500 30px/1.35 B;color:#9E97B6;margin-top:8px}
@@ -36,6 +36,8 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:B;color:#fff}
 .ph{position:absolute;left:0;top:0;width:1080px;height:1920px;background-size:cover;background-position:50% 0}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,8,13,.55) 0,rgba(9,8,13,0) 16%,rgba(9,8,13,0) 44%,rgba(9,8,13,.85) 66%,#09080D 80%)}
 .frame{border-radius:36px;overflow:hidden;border:1.5px solid rgba(255,255,255,.14);background-size:cover}
+.band{position:absolute;left:0;right:0;top:0;height:902px;background:linear-gradient(180deg,rgba(9,8,13,.55) 0,rgba(9,8,13,.05) 24%,rgba(9,8,13,0) 45%,rgba(9,8,13,.8) 78%,#0B0A10 100%)}
+.hdr.on .lbl{padding:12px 22px 12px 18px;border-radius:999px;background:rgba(9,8,13,.55);color:#E6DEFF}
 .hdr.on img{padding:9px 14px;border-radius:12px;background:rgba(9,8,13,.45);box-sizing:content-box}
 `;
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -46,7 +48,10 @@ const rows = (a) => `<div class="rows">${a.map(([t, s], i) => `<div class="row">
 const btn = (t) => `<span class="btn">${t} ${ARROW}</span>`;
 // cada story: [tipo, conteúdo]; numerado automaticamente
 const build = (tag, list) => list.map((f, i) => f(tag, i + 1, list.length));
-const txt = (html) => (tag, n, tot) => shell(tag, n, tot, `<div class="main">${html}</div>`);
+const txt = (html, img, pos = '50% 50%') => (tag, n, tot) => img
+  ? shell(tag, n, tot, `<div class="ph" style="height:900px;background-image:url(assets/fotos/${img}.jpg);background-position:${pos}"></div>
+     <div class="band"></div><div class="main" style="top:560px;justify-content:flex-end">${html}</div>`, 'on')
+  : shell(tag, n, tot, `<div class="main">${html}</div>`);
 
 const S = {
   sobre: build('Sobre mim', [
@@ -56,10 +61,10 @@ const S = {
       <div class="lead" style="margin-top:26px">Criação de conteúdos e estratégias<br>para as redes sociais.</div></div>`, 'on'),
     txt(`<div class="kick">O que eu faço</div><div class="ttl">Comunicação que <span class="em">conecta</span></div>
       <div class="lead">Cuido da <b>comunicação de marcas, empresas e pessoas</b> nas redes sociais, do planejamento aos resultados.</div>
-      ${rows([['Planejamento', 'Calendário editorial e ideias organizadas'], ['Criação de conteúdos', 'Vídeos, fotografias, artes e legendas'], ['Estratégia', 'Cada publicação com uma proposta'], ['Resultados', 'Análise do público para melhorar sempre']])}`),
+      ${rows([['Planejamento', 'Calendário editorial e ideias organizadas'], ['Criação de conteúdos', 'Vídeos, fotografias, artes e legendas'], ['Estratégia', 'Cada publicação com uma proposta'], ['Resultados', 'Análise do público para melhorar sempre']])}`, 'sobre_trabalho', '50% 50%'),
     txt(`<div class="kick">Como eu trabalho</div><div class="ttl">Social media é <span class="em">muito mais</span> do que postar</div>
       <div class="lead">É transformar <b>ideias em conteúdos</b>, conteúdos em <b>comunicação</b> e criar <b>conexões entre marcas e pessoas</b>.</div>
-      <div class="note"><small>Meu objetivo</small><div>Ajudar a sua marca a construir e fortalecer a sua <span class="em">presença digital.</span></div></div>`),
+      <div class="note"><small>Meu objetivo</small><div>Ajudar a sua marca a construir e fortalecer a sua <span class="em">presença digital.</span></div></div>`, 'sobre_planner', '50% 55%'),
     (tag, n, tot) => shell(tag, n, tot, `<div class="main" style="justify-content:flex-start;top:350px">
       <div class="frame" style="height:780px;background-image:url(assets/sobre/s2_sorrindo.jpg);background-position:50% 22%"></div>
       <div class="ttl" style="margin-top:58px">Vamos <span class="em">conversar?</span></div>
@@ -67,40 +72,40 @@ const S = {
       <div>${btn('Me chama no direct')}</div></div>`),
   ]),
   servicos: build('Serviços', [
-    txt(`<div class="kick">Social Media</div><div class="ttl" style="font-size:112px">Meus<br><span class="em">serviços</span></div>
+    txt(`<div class="kick">Social Media</div><div class="ttl" style="font-size:104px">Meus<br><span class="em">serviços</span></div>
       <div class="lead">O que eu faço pela <b>sua marca</b> nas redes sociais.</div>
-      ${rows([['Criação de conteúdos'], ['Estratégia'], ['Acompanhamento de resultados']])}`),
+      ${rows([['Criação de conteúdos'], ['Estratégia'], ['Acompanhamento de resultados']])}`, 'serv_capa', '50% 50%'),
     txt(`<div class="kick">Serviço 01</div><div class="ttl">Criação de <span class="em">conteúdos</span></div>
       <div class="lead">Conteúdos pensados para <b>despertar o interesse</b> de quem está olhando.</div>
-      ${rows([['Ideias para vídeos'], ['Fotografias'], ['Artes'], ['Legendas']])}`),
+      ${rows([['Ideias para vídeos'], ['Fotografias'], ['Artes'], ['Legendas']])}`, 'serv_criacao', '50% 50%'),
     txt(`<div class="kick">Serviço 02</div><div class="ttl">Estratégia para <span class="em">redes sociais</span></div>
       <div class="lead">Planejamento de conteúdos com <b>calendário editorial</b>. Cada publicação com uma proposta:</div>
-      ${rows([['Informar'], ['Apresentar um produto'], ['Gerar interações'], ['Aproximar a marca das pessoas']])}`),
+      ${rows([['Informar'], ['Apresentar um produto'], ['Gerar interações'], ['Aproximar a marca das pessoas']])}`, 'serv_estrategia', '40% 50%'),
     txt(`<div class="kick">Serviço 03</div><div class="ttl">Acompanhamento de <span class="em">resultados</span></div>
       <div class="lead">Análise do desempenho de cada publicação:</div>
       ${rows([['Visualizações'], ['Curtidas'], ['Comentários'], ['Compartilhamentos']])}
-      <div class="note" style="margin-top:46px"><div style="font-size:38px">Para entender o seu público e melhorar as próximas publicações.</div></div>`),
+      <div class="note" style="margin-top:46px"><div style="font-size:38px">Para entender o seu público e melhorar as próximas publicações.</div></div>`, 'serv_resultados', '45% 50%'),
     txt(`<div class="kick">Vamos trabalhar juntos?</div><div class="ttl">Sua marca com uma <span class="em">presença digital</span> estratégica</div>
       <div class="lead">Conte sobre o seu negócio e eu te apresento a melhor forma de comunicar a sua marca.</div>
-      <div>${btn('Me chama no direct')}</div>`),
+      <div>${btn('Me chama no direct')}</div>`, 'serv_cta', '50% 50%'),
   ]),
   dicas: build('Dicas', [
-    txt(`<div class="kick">Instagram</div><div class="ttl" style="font-size:108px">Dicas para o seu <span class="em">Instagram</span></div>
+    txt(`<div class="kick">Instagram</div><div class="ttl" style="font-size:100px">Dicas para o seu <span class="em">Instagram</span></div>
       <div class="lead">O que faz um perfil <b>funcionar de verdade</b>, além de postar.</div>
-      ${rows([['Estratégia'], ['Proposta'], ['Planejamento'], ['Resultados']])}`),
+      ${rows([['Estratégia'], ['Proposta'], ['Planejamento'], ['Resultados']])}`, 'dicas_capa', '50% 50%'),
     txt(`<div class="kick">Dica 01 · Estratégia</div><div class="ttl">Criatividade é importante, mas <span class="em">estratégia</span> é fundamental</div>
-      <div class="lead">Antes de criar, saiba <b>o que você quer comunicar</b> e para quem.</div>`),
+      <div class="lead">Antes de criar, saiba <b>o que você quer comunicar</b> e para quem.</div>`, 'dica_estrategia', '50% 50%'),
     txt(`<div class="kick">Dica 02 · Proposta</div><div class="ttl">Cada post, <span class="em">uma proposta</span></div>
       <div class="lead">Um conteúdo pode ser criado para:</div>
-      ${rows([['Informar'], ['Apresentar um produto'], ['Gerar interações'], ['Aproximar a marca das pessoas']])}`),
+      ${rows([['Informar'], ['Apresentar um produto'], ['Gerar interações'], ['Aproximar a marca das pessoas']])}`, 'dica_proposta', '50% 50%'),
     txt(`<div class="kick">Dica 03 · Planejamento</div><div class="ttl">Planeje antes de <span class="em">publicar</span></div>
       <div class="lead">Não adianta publicar <b>todos os dias</b> sem saber o que quer comunicar.</div>
-      <div class="note"><small>Na prática</small><div>Monte um calendário editorial e defina a proposta de cada publicação.</div></div>`),
+      <div class="note"><small>Na prática</small><div>Monte um calendário editorial e defina a proposta de cada publicação.</div></div>`, 'dica_planejamento', '40% 50%'),
     txt(`<div class="kick">Dica 04 · Resultados</div><div class="ttl">Acompanhe os seus <span class="em">resultados</span></div>
-      <div class="lead">Visualizações, curtidas, comentários e compartilhamentos mostram <b>o que o seu público gosta</b> e o que pode ser melhorado nas próximas publicações.</div>`),
+      <div class="lead">Visualizações, curtidas, comentários e compartilhamentos mostram <b>o que o seu público gosta</b> e o que pode ser melhorado nas próximas publicações.</div>`, 'dica_resultados', '50% 50%'),
     txt(`<div class="kick">Gostou das dicas?</div><div class="ttl">Quer ajuda com o Instagram do seu <span class="em">negócio?</span></div>
       <div class="lead">Salve este destaque e me chama para conversarmos sobre a sua marca.</div>
-      <div>${btn('Me chama no direct')}</div>`),
+      <div>${btn('Me chama no direct')}</div>`, 'dicas_cta', '50% 50%'),
   ]),
 };
 (async () => {
