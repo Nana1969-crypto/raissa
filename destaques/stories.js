@@ -37,13 +37,18 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:B;color:#fff}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,8,13,.55) 0,rgba(9,8,13,0) 16%,rgba(9,8,13,0) 44%,rgba(9,8,13,.85) 66%,#09080D 80%)}
 .frame{border-radius:36px;overflow:hidden;border:1.5px solid rgba(255,255,255,.14);background-size:cover}
 .band{position:absolute;left:0;right:0;top:0;height:902px;background:linear-gradient(180deg,rgba(9,8,13,.55) 0,rgba(9,8,13,.05) 24%,rgba(9,8,13,0) 45%,rgba(9,8,13,.8) 78%,#0B0A10 100%)}
+.hls{display:flex;gap:46px;margin-top:46px}
+.hl{display:flex;flex-direction:column;align-items:center;gap:16px;font:600 30px B;color:#fff}
+.hl .rg{width:196px;height:196px;border-radius:50%;padding:7px;background:linear-gradient(135deg,#B9A6FF,#5B2EE0);box-shadow:0 18px 50px rgba(91,46,224,.45)}
+.hl .rg div{width:100%;height:100%;border-radius:50%;padding:6px;background:#0B0A10}
+.hl img{width:100%;height:100%;border-radius:50%;display:block}
 .hdr.on .lbl{padding:12px 22px 12px 18px;border-radius:999px;background:rgba(9,8,13,.55);color:#E6DEFF}
 .hdr.on img{padding:9px 14px;border-radius:12px;background:rgba(9,8,13,.45);box-sizing:content-box}
 `;
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const shell = (tag, n, tot, inner, on = '') => `<html><head><style>${CSS}</style></head><body><div class="st">${inner}
   <div class="hdr ${on}"><span class="lbl">${tag}</span><img src="assets/logo.png"></div>
-  <div class="ftr"><span>Raíssa · Comunicação Digital</span><span>${String(n).padStart(2, '0')} / ${String(tot).padStart(2, '0')}</span></div></div></body></html>`;
+  <div class="ftr"><span>Raíssa · Comunicação Digital</span><span>${tot ? String(n).padStart(2, '0') + ' / ' + String(tot).padStart(2, '0') : 'Confira no perfil ✦'}</span></div></div></body></html>`;
 const rows = (a) => `<div class="rows">${a.map(([t, s], i) => `<div class="row"><i>${String(i + 1).padStart(2, '0')}</i><div><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div></div>`).join('')}</div>`;
 const btn = (t) => `<span class="btn">${t} ${ARROW}</span>`;
 // cada story: [tipo, conteúdo]; numerado automaticamente
@@ -53,7 +58,21 @@ const txt = (html, img, pos = '50% 50%') => (tag, n, tot) => img
      <div class="band"></div><div class="main" style="top:560px;justify-content:flex-end">${html}</div>`, 'on')
   : shell(tag, n, tot, `<div class="main">${html}</div>`);
 
+const HL = `<div class="hls">${[['sobre', 'Sobre mim'], ['servicos', 'Serviços'], ['dicas', 'Dicas']].map(([k, l]) =>
+  `<div class="hl"><div class="rg"><div><img src="assets/hl_${k}.png"></div></div>${l}</div>`).join('')}</div>`;
+const aviso = (img, pos, shade, size = 'cover') => (tag) => shell(tag, 1, 0, `<div class="ph" style="background-image:url(assets/sobre/${img});background-position:${pos};background-size:${size}"></div>
+  <div class="shade" style="background:${shade}"></div>
+  <div class="main" style="justify-content:flex-end;top:600px;bottom:375px">
+    <div class="kick">Novidade no perfil ✦</div>
+    <div class="ttl" style="font-size:92px">Agora o meu perfil tem <span class="em">destaques!</span></div>
+    ${HL}
+    <div class="lead" style="margin-top:40px">Tudo sobre o meu trabalho, meus serviços e dicas para o seu Instagram, <b>em um só lugar</b>.</div>
+  </div>`, 'on');
 const S = {
+  aviso: [
+    aviso('s2_sorrindo.jpg', '50% 0%', 'linear-gradient(180deg,rgba(9,8,13,.5) 0,rgba(9,8,13,0) 14%,rgba(9,8,13,0) 36%,rgba(9,8,13,.85) 50%,#09080D 60%)', 'auto 1640px')('Novidade'),
+    aviso('s1_roxo.jpg', '50% 0%', 'linear-gradient(180deg,rgba(9,8,13,.45) 0,rgba(9,8,13,0) 14%,rgba(9,8,13,0) 34%,rgba(9,8,13,.85) 54%,#09080D 66%)')('Novidade'),
+  ],
   sobre: build('Sobre mim', [
     (tag, n, tot) => shell(tag, n, tot, `<div class="ph" style="background-image:url(assets/sobre/s1_roxo.jpg)"></div><div class="shade"></div>
       <div class="main" style="justify-content:flex-end;bottom:380px"><div class="kick">Social Media</div>
