@@ -56,9 +56,19 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:B;color:#fff}
 .btn .ico{color:#5B2EE0}
 .foot{position:absolute;left:0;right:0;bottom:300px;text-align:center;font:600 28px B;letter-spacing:.14em;text-transform:uppercase;color:rgba(230,222,255,.6)}
 .spark{color:#B9A6FF}
+.ph{position:absolute;left:0;top:0;width:1080px;background-size:cover;background-repeat:no-repeat}
+.phfade{position:absolute;left:0;right:0;top:0}
+.btxt{position:absolute;left:90px;right:90px;bottom:330px}
+.top.ontop .tag{background:rgba(10,9,16,.45);border-color:rgba(230,222,255,.6)}
 `;
 const page = (tag, body, foot = '') => `<html><head><style>${CSS}</style></head><body><div class="st"><div class="grid"></div>
   <div class="top"><span class="tag">${tag}</span><img src="assets/logo.png"></div><div class="in"><div>${body}</div></div>${foot ? `<div class="foot">${foot}</div>` : ''}</div></body></html>`;
+/* story com foto: a foto ocupa o topo (ou a tela toda) e o texto fica embaixo, sem cobrir o rosto */
+const photo = (tag, img, pos, h, body) => `<html><head><style>${CSS}</style></head><body><div class="st">
+  <div class="ph" style="height:${h}px;background-image:url(assets/sobre/${img});background-position:${pos}"></div>
+  <div class="phfade" style="height:${h + 2}px;background:linear-gradient(180deg,rgba(10,9,16,.6) 0,rgba(10,9,16,0) 17%,rgba(10,9,16,0) ${h > 1600 ? 52 : 62}%,rgba(10,9,16,.88) ${h > 1600 ? 76 : 88}%,#0A0910 100%)"></div>
+  <div class="top ontop"><span class="tag">${tag}</span></div>
+  <div class="btxt">${body}</div></div></body></html>`;
 const it = (i, t, s) => `<div class="it"><span class="ib">${ico(i, 2)}</span><div>${t}${s ? `<small>${s}</small>` : ''}</div></div>`;
 const cta = (tag, q) => page(tag, `<div class="h2">${q}</div>
   <div class="p">Vamos conversar sobre a sua marca. <span class="spark">✦</span></div>
@@ -66,6 +76,19 @@ const cta = (tag, q) => page(tag, `<div class="h2">${q}</div>
   <div style="margin-top:110px;text-align:center"><img src="assets/logo.png" style="width:640px"></div>`);
 
 const S = {
+  sobre: [
+    photo('Sobre mim', 's1_roxo.jpg', '50% 0%', 1920, `<div class="h1">Oi, eu sou<br>a <span class="sf">Raíssa</span> <span class="spark" style="font-size:80px">✦</span></div>
+      <div style="margin-top:30px;display:flex;align-items:center;justify-content:space-between"><span class="pill" style="font:800 56px/1.25 B">Social Media</span><img src="assets/logo.png" style="width:380px"></div>`),
+    photo('Sobre mim', 's2_sorrindo.jpg', '50% 20%', 1380, `<div class="h2">Eu trabalho com</div>
+      <div class="p" style="margin-top:22px;font-size:46px;color:#fff"><span class="pill" style="font-weight:800">criação de conteúdos</span> e <span class="pill" style="font-weight:800">estratégias</span> para as redes sociais.</div>`),
+    photo('Sobre mim', 's3_bracos.jpg', '50% 30%', 1380, `<div class="h2" style="font-size:72px">Social media é <span class="sf">muito mais</span> do que postar</div>
+      <div class="p" style="margin-top:22px">É cuidar da <b>comunicação de marcas, empresas e pessoas</b> nas redes sociais.</div>`),
+    photo('Sobre mim', 's4_selfie.jpg', '50% 25%', 1380, `<div class="label" style="font:700 28px B;letter-spacing:.16em;text-transform:uppercase;color:#B9A6FF">meu objetivo</div>
+      <div class="h2" style="margin-top:16px;font-size:72px">Ajudar a sua marca a construir uma <span class="sf">presença digital</span></div>`),
+    photo('Sobre mim', 's5_sorriso.jpg', '50% 20%', 1380, `<div class="h2">Vamos <span class="sf">conversar?</span></div>
+      <div style="margin-top:44px"><span class="btn">${ico('send', 2.2)} Me chama no direct</span></div>
+      <img src="assets/logo.png" style="width:440px;margin-top:56px">`),
+  ],
   servicos: [
     page('Serviços', `<div class="h1">Meus<br><span class="sf">serviços</span></div>
       <div class="p">O que eu faço pela <b>sua marca</b> nas redes sociais:</div>
