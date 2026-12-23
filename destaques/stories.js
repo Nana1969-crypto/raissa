@@ -38,7 +38,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:B;color:#fff}
 .grid{position:absolute;inset:0;opacity:.09;background-image:linear-gradient(#B9A6FF 2px,transparent 2px),linear-gradient(90deg,#B9A6FF 2px,transparent 2px);background-size:90px 90px;-webkit-mask-image:radial-gradient(ellipse at 50% 42%,#000 25%,transparent 72%)}
 .in{position:absolute;left:90px;right:90px;top:380px;bottom:340px;display:flex;flex-direction:column;justify-content:center}
 .top{position:absolute;left:90px;right:90px;top:250px;display:flex;align-items:center;justify-content:space-between}
-.top img{height:62px}
+.top img{height:40px;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
 .tag{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:999px;border:2px solid rgba(185,166,255,.5);font:700 26px B;letter-spacing:.16em;text-transform:uppercase;color:#E6DEFF}
 .h1{font:800 112px/1 B;letter-spacing:-.045em}
 .h2{font:800 84px/1.04 B;letter-spacing:-.04em}
@@ -59,6 +59,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:B;color:#fff}
 .ph{position:absolute;left:0;top:0;width:1080px;background-size:cover;background-repeat:no-repeat}
 .phfade{position:absolute;left:0;right:0;top:0}
 .btxt{position:absolute;left:90px;right:90px;bottom:330px}
+.top.ontop img{box-sizing:content-box;padding:10px 16px;border-radius:14px;background:rgba(10,9,16,.5);filter:none}
 .top.ontop .tag{background:rgba(10,9,16,.45);border-color:rgba(230,222,255,.6)}
 `;
 const page = (tag, body, foot = '') => `<html><head><style>${CSS}</style></head><body><div class="st"><div class="grid"></div>
@@ -67,18 +68,16 @@ const page = (tag, body, foot = '') => `<html><head><style>${CSS}</style></head>
 const photo = (tag, img, pos, h, body) => `<html><head><style>${CSS}</style></head><body><div class="st">
   <div class="ph" style="height:${h}px;background-image:url(assets/sobre/${img});background-position:${pos}"></div>
   <div class="phfade" style="height:${h + 2}px;background:linear-gradient(180deg,rgba(10,9,16,.6) 0,rgba(10,9,16,0) 17%,rgba(10,9,16,0) ${h > 1600 ? 52 : 62}%,rgba(10,9,16,.88) ${h > 1600 ? 76 : 88}%,#0A0910 100%)"></div>
-  <div class="top ontop"><span class="tag">${tag}</span></div>
+  <div class="top ontop"><span class="tag">${tag}</span><img src="assets/logo.png"></div>
   <div class="btxt">${body}</div></div></body></html>`;
 const it = (i, t, s) => `<div class="it"><span class="ib">${ico(i, 2)}</span><div>${t}${s ? `<small>${s}</small>` : ''}</div></div>`;
 const cta = (tag, q) => page(tag, `<div class="h2">${q}</div>
   <div class="p">Vamos conversar sobre a sua marca. <span class="spark">✦</span></div>
-  <div style="margin-top:90px;text-align:center"><span class="btn">${ico('send', 2.2)} Me chama no direct</span></div>
-  <div style="margin-top:110px;text-align:center"><img src="assets/logo.png" style="width:640px"></div>`);
+  <div style="margin-top:90px;text-align:center"><span class="btn">${ico('send', 2.2)} Me chama no direct</span></div>`);
 
 const S = {
   sobre: [
-    photo('Sobre mim', 's1_roxo.jpg', '50% 0%', 1920, `<img src="assets/logo.png" style="width:720px;display:block;margin-bottom:46px">
-      <div class="h1" style="font-size:104px">Oi, eu sou<br>a <span class="sf">Raíssa</span> <span class="spark" style="font-size:76px">✦</span></div>
+    photo('Sobre mim', 's1_roxo.jpg', '50% 0%', 1920, `<div class="h1" style="font-size:104px">Oi, eu sou<br>a <span class="sf">Raíssa</span> <span class="spark" style="font-size:76px">✦</span></div>
       <div style="margin-top:26px"><span class="pill" style="font:800 52px/1.25 B">Social Media</span></div>
       <div class="p" style="margin-top:24px;font-size:38px">Criação de conteúdos e estratégias para as redes sociais.</div>`),
     page('Sobre mim', `<div class="h2">O que eu <span class="sf">faço</span></div>
@@ -98,8 +97,7 @@ const S = {
       <div class="card" style="margin-top:26px;background:#fff;color:#14111D;font:700 40px/1.25 B"><span style="color:#5B2EE0;font:800 26px B;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:10px">meu objetivo</span>Ajudar a sua marca a construir e fortalecer a sua <span class="sf" style="color:#5B2EE0">presença digital</span>.</div>`),
     photo('Sobre mim', 's2_sorrindo.jpg', '50% 20%', 1380, `<div class="h2">Vamos <span class="sf">conversar?</span></div>
       <div class="p" style="margin-top:18px">Conte sobre o seu negócio e vamos pensar juntos na comunicação da sua marca.</div>
-      <div style="margin-top:40px"><span class="btn">${ico('send', 2.2)} Me chama no direct</span></div>
-      <img src="assets/logo.png" style="width:440px;margin-top:48px">`),
+      <div style="margin-top:40px"><span class="btn">${ico('send', 2.2)} Me chama no direct</span></div>`),
   ],
   servicos: [
     page('Serviços', `<div class="h1">Meus<br><span class="sf">serviços</span></div>
