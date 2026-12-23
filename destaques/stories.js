@@ -42,6 +42,13 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:B;color:#fff}
 .hl .rg{width:196px;height:196px;border-radius:50%;padding:7px;background:linear-gradient(135deg,#B9A6FF,#5B2EE0);box-shadow:0 18px 50px rgba(91,46,224,.45)}
 .hl .rg div{width:100%;height:100%;border-radius:50%;padding:6px;background:#0B0A10}
 .hl img{width:100%;height:100%;border-radius:50%;display:block}
+.bub{background:#fff;color:#14111D;border-radius:44px 44px 44px 12px;padding:46px 50px 44px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.bub .oi{font:800 84px/1 B;letter-spacing:-.04em}
+.bub .oi span{font:italic 400 1.15em/1 S;color:#5B2EE0;letter-spacing:0}
+.bub p{font:500 38px/1.38 B;color:#3B3550;margin-top:22px}
+.bub p b{color:#14111D;font-weight:800}
+.bub .hls{margin-top:34px;gap:34px}.bub .hl{color:#14111D;font-size:28px}.bub .hl .rg{width:168px;height:168px;box-shadow:none}.bub .hl .rg div{background:#fff}
+.bub .ps{margin-top:30px;padding-top:26px;border-top:2px solid #ECE8F7;font:700 34px/1.3 B;color:#5B2EE0}
 .hdr.on .lbl{padding:12px 22px 12px 18px;border-radius:999px;background:rgba(9,8,13,.55);color:#E6DEFF}
 .hdr.on img{padding:9px 14px;border-radius:12px;background:rgba(9,8,13,.45);box-sizing:content-box}
 `;
@@ -68,7 +75,16 @@ const aviso = (img, pos, shade, size = 'cover') => (tag) => shell(tag, 1, 0, `<d
     ${HL}
     <div class="lead" style="margin-top:40px">Tudo sobre o meu trabalho, meus serviços e dicas para o seu Instagram, <b>em um só lugar</b>.</div>
   </div>`, 'on');
+const oi = (img, pos, size = 'cover') => (tag) => shell(tag, 1, 0, `<div class="ph" style="background-image:url(assets/sobre/${img});background-position:${pos};background-size:${size}"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(9,8,13,.45) 0,rgba(9,8,13,0) 14%,rgba(9,8,13,0) 40%,rgba(9,8,13,.7) 62%,#09080D 78%)"></div>
+  <div class="main" style="justify-content:flex-end;top:700px;bottom:380px"><div class="bub">
+    <div class="oi">Oi, <span>pessoal!</span></div>
+    <p>Vou colocar aqui no meu perfil os <b>destaques</b>, para vocês conhecerem melhor o meu trabalho:</p>
+    ${HL}
+    <div class="ps">Nos próximos stories eu mostro tudo. Fiquem de olho! ✦</div>
+  </div></div>`, 'on');
 const S = {
+  oi: [oi('s1_roxo.jpg', '50% 0%'), oi('s2_sorrindo.jpg', '50% 0%', 'auto 1640px')].map(f => f('Novidade')),
   aviso: [
     aviso('s2_sorrindo.jpg', '50% 0%', 'linear-gradient(180deg,rgba(9,8,13,.5) 0,rgba(9,8,13,0) 14%,rgba(9,8,13,0) 36%,rgba(9,8,13,.85) 50%,#09080D 60%)', 'auto 1640px')('Novidade'),
     aviso('s1_roxo.jpg', '50% 0%', 'linear-gradient(180deg,rgba(9,8,13,.45) 0,rgba(9,8,13,0) 14%,rgba(9,8,13,0) 34%,rgba(9,8,13,.85) 54%,#09080D 66%)')('Novidade'),
